@@ -148,7 +148,7 @@ def architecture():
 
     # ---- row 2: the three stages -------------------------------------------
     top2 = 40
-    box(0.5, top2, 30, "Stage 1   Reward inference",
+    box(0.5, top2, 30, "Stage 1   Personalisation",
         ["particle filter over the continuous",
          "latent, 256 particles, eq. (13)",
          "preference likelihood, eq. (14)",
@@ -568,7 +568,7 @@ def ablation():
     cris = [float(np.mean(R["ablation"][v]["crisis_per_100"])) for v in variants]
     order = np.argsort(vals)
     names = [variants[i] for i in order]
-    cols = [NAVY if n == "TriMedAI (full)" else "#a6a6a6" for n in names]
+    cols = [NAVY if n == "TriMedAI (all three stages)" else "#a6a6a6" for n in names]
 
     backs = list(R["backups"])
     bvals = [nz[b]["mean"] for b in backs]

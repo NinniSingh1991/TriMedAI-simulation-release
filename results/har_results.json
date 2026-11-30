@@ -5655,7 +5655,7 @@
   }
  },
  "ablation": {
-  "Reward inference only": {
+  "Personalisation only": {
    "reward_per_step": [
     0.15085586874999998,
     0.1608349765625,
@@ -6073,7 +6073,7 @@
     0.18841764361430915
    ]
   },
-  "Policy learning only": {
+  "Recommendation only": {
    "reward_per_step": [
     0.0788909625,
     0.0814267265625,
@@ -6429,7 +6429,7 @@
    "frailty_error": [],
    "preference_error": []
   },
-  "Meta-adaptation only": {
+  "Adaptation only": {
    "reward_per_step": [
     0.184140790625,
     0.19012979218749995,
@@ -6785,7 +6785,7 @@
    "frailty_error": [],
    "preference_error": []
   },
-  "Without meta-learning": {
+  "Without adaptation": {
    "reward_per_step": [
     0.22065654531249998,
     0.2259677828125,
@@ -7203,7 +7203,7 @@
     0.18874750410198335
    ]
   },
-  "Without policy learning": {
+  "Without recommendation": {
    "reward_per_step": [
     0.13614910312499998,
     0.1518697953125,
@@ -7621,7 +7621,7 @@
     0.1863358105347092
    ]
   },
-  "Without reward inference": {
+  "Without personalisation": {
    "reward_per_step": [
     0.19110248437500002,
     0.192566021875,
@@ -7977,7 +7977,7 @@
    "frailty_error": [],
    "preference_error": []
   },
-  "TriMedAI (full)": {
+  "TriMedAI (all three stages)": {
    "reward_per_step": [
     0.2186568484375,
     0.22314601093749997,
@@ -10645,43 +10645,43 @@
    "pct_lo": 92.09256747772612,
    "pct_hi": 93.22051862016156
   },
-  "Reward inference only": {
+  "Personalisation only": {
    "reward_lo": 0.14117598145572915,
    "reward_hi": 0.14639340517317706,
    "pct_lo": 63.18070194803739,
    "pct_hi": 65.51566352882207
   },
-  "Policy learning only": {
+  "Recommendation only": {
    "reward_lo": 0.06793081119921875,
    "reward_hi": 0.07404516077604167,
    "pct_lo": 30.40117937350502,
    "pct_hi": 33.1375435498752
   },
-  "Meta-adaptation only": {
+  "Adaptation only": {
    "reward_lo": 0.17263873596744794,
    "reward_hi": 0.1844294085169271,
    "pct_lo": 77.26127638266622,
    "pct_hi": 82.53797402226544
   },
-  "Without meta-learning": {
+  "Without adaptation": {
    "reward_lo": 0.21513112458333333,
    "reward_hi": 0.2181681215143229,
    "pct_lo": 96.27795976263845,
    "pct_hi": 97.63711162356691
   },
-  "Without policy learning": {
+  "Without recommendation": {
    "reward_lo": 0.13129370769661455,
    "reward_hi": 0.1372044545833333,
    "pct_lo": 58.758072924988426,
    "pct_hi": 61.40331847943264
   },
-  "Without reward inference": {
+  "Without personalisation": {
    "reward_lo": 0.18673400056901038,
    "reward_hi": 0.18954977459765626,
    "pct_lo": 83.5693516125119,
    "pct_hi": 84.82949925110074
   },
-  "TriMedAI (full)": {
+  "TriMedAI (all three stages)": {
    "reward_lo": 0.21541900743749998,
    "reward_hi": 0.2180614341901042,
    "pct_lo": 96.40679641471979,
@@ -11283,7 +11283,7 @@
    "lo": 93.5451623726191,
    "hi": 94.01723039357503
   },
-  "Reward inference only": {
+  "Personalisation only": {
    "per_seed": [
     72.35128286135144,
     72.97989498688345,
@@ -11321,7 +11321,7 @@
    "lo": 69.20332210874338,
    "hi": 70.42004909702008
   },
-  "Policy learning only": {
+  "Recommendation only": {
    "per_seed": [
     45.968154539196746,
     42.469649253635644,
@@ -11359,7 +11359,7 @@
    "lo": 41.280609929871126,
    "hi": 43.207099797471564
   },
-  "Meta-adaptation only": {
+  "Adaptation only": {
    "per_seed": [
     84.55390231548319,
     84.23555196747344,
@@ -11397,7 +11397,7 @@
    "lo": 80.60466034302296,
    "hi": 85.2997123284248
   },
-  "Without meta-learning": {
+  "Without adaptation": {
    "per_seed": [
     97.9409807110815,
     98.00522829902064,
@@ -11435,7 +11435,7 @@
    "lo": 97.02384228139766,
    "hi": 97.79112642318078
   },
-  "Without policy learning": {
+  "Without recommendation": {
    "per_seed": [
     66.95962038436141,
     69.53529215303928,
@@ -11473,7 +11473,7 @@
    "lo": 65.50996982835477,
    "hi": 66.89058694302999
   },
-  "Without reward inference": {
+  "Without personalisation": {
    "per_seed": [
     87.10613602378172,
     85.17160038093502,
@@ -11511,7 +11511,7 @@
    "lo": 86.13978360934298,
    "hi": 87.13328288021852
   },
-  "TriMedAI (full)": {
+  "TriMedAI (all three stages)": {
    "per_seed": [
     97.20786978232881,
     96.92104682783322,

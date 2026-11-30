@@ -50,9 +50,9 @@ METHODS = ["RNN", "LSTM", "CNN", "GAI", "MCDM", "NEWS2", "RLHF", "Bandit",
 FLOOR = "Random"
 BACKBONE = {"RNN": "RNN", "LSTM": "LSTM", "CNN": "CNN", "GAI": "MLP",
             "RLHF": "MLP"}
-VARIANTS = ["Reward inference only", "Policy learning only", "Meta-adaptation only",
-            "Without meta-learning", "Without policy learning",
-            "Without reward inference", "TriMedAI (full)"]
+VARIANTS = ["Personalisation only", "Recommendation only", "Adaptation only",
+            "Without adaptation", "Without recommendation",
+            "Without personalisation", "TriMedAI (all three stages)"]
 # Backup-rule ablation: identical belief, identical prior initialisation and
 # identical visited states; only what one interaction may revise differs.
 BACKUPS = ["Model solve (full value iteration)", "Belief-averaged full-row backup",
@@ -275,13 +275,13 @@ def run_seed(seed, backbones, yte, oracle_pi, oracle_Q, meta_Q, glob_Q, pop_R,
     simulate("ProfileKnown", "profileknown")
     simulate("TriMedAI", "framework", use_belief=True, use_plan=True, use_meta=True)
 
-    simulate("Reward inference only", "myopic_belief", use_belief=True)
-    simulate("Policy learning only", "framework", use_q=True)
-    simulate("Meta-adaptation only", "metaonly")
-    simulate("Without meta-learning", "framework", use_belief=True, use_plan=True)
-    simulate("Without policy learning", "myopic_belief", use_belief=True, use_meta=True)
-    simulate("Without reward inference", "popplan", use_plan=False, use_meta=True)
-    stats_["TriMedAI (full)"] = stats_["TriMedAI"]
+    simulate("Personalisation only", "myopic_belief", use_belief=True)
+    simulate("Recommendation only", "framework", use_q=True)
+    simulate("Adaptation only", "metaonly")
+    simulate("Without adaptation", "framework", use_belief=True, use_plan=True)
+    simulate("Without recommendation", "myopic_belief", use_belief=True, use_meta=True)
+    simulate("Without personalisation", "popplan", use_plan=False, use_meta=True)
+    stats_["TriMedAI (all three stages)"] = stats_["TriMedAI"]
 
     # appended after every pre-existing call so the random stream consumed by
     # the methods above is identical to the first version of this experiment

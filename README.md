@@ -10,9 +10,9 @@ TriMedAI decides when an assistive system should alert a caregiver and tailors t
 
 The framework has three stages and an optional safeguard:
 
-1. **Reward inference.** A particle filter of 256 particles over a continuous latent (a frailty and a weight for each delivery channel), revised from the channel the person states they would have preferred and from the deterioration report of the monitoring layer.
-2. **Policy computation.** The decision process implied by the posterior is solved by value iteration every 10 interactions, planning at the upper 0.75 quantile of the frailty posterior.
-3. **Prior initialisation.** A model-based initial value table, the average of the exact solutions for 24 latents drawn from the prior, computed offline from no user's data.
+1. **Personalisation.** A particle filter of 256 particles over a continuous latent (a frailty and a weight for each delivery channel), revised from the channel the person states they would have preferred and from the deterioration report of the monitoring layer.
+2. **Recommendation.** The decision process implied by the posterior is solved by value iteration every 10 interactions, planning at the upper 0.75 quantile of the frailty posterior.
+3. **Adaptation.** A model-based prior initialisation: an initial value table, the average of the exact solutions for 24 latents drawn from the prior, computed offline from no user's data.
 4. **Safety backstop.** A caregiver alert is forced whenever severity reaches band 2, the band at which the fixed-threshold rule escalates.
 
 ## Reproducing the article

@@ -35,7 +35,7 @@ N_ACT = len(ACTIONS)
 N_REQ = len(REQUESTS)
 
 
-# ============================================================ reward inference
+# ======================================== personalisation (reward inference)
 class ParticleBelief:
     """Posterior over a continuous latent, carried by a particle filter.
 
@@ -115,7 +115,7 @@ class ParticleBelief:
         return abs(fr - fr_true), float(np.mean(np.abs(pref - pref_true)))
 
 
-# =============================================================== policy learning
+# ======================================= recommendation (policy computation)
 class PlanningPolicy:
     """Solves the model implied by the current belief, warm-started."""
 
