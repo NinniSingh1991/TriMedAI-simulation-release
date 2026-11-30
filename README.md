@@ -1,6 +1,6 @@
 # TriMedAI
 
-Code and results for *TriMedAI, a framework for personalising the timing of caregiver escalation in assistive care from wearable activity signals. A simulation study* (Expert Systems with Applications, under review, ESWA-D-26-33960).
+Code and results for *Personalised caregiver alert timing from wearable inertial signals using belief-based planning* (submitted for publication).
 
 Every number, table and figure in the article is produced by this repository, and one command regenerates all of them.
 
@@ -12,7 +12,7 @@ The framework has three stages and an optional safeguard:
 
 1. **Reward inference.** A particle filter of 256 particles over a continuous latent (a frailty and a weight for each delivery channel), revised from the channel the person states they would have preferred and from the deterioration report of the monitoring layer.
 2. **Policy computation.** The decision process implied by the posterior is solved by value iteration every 10 interactions, planning at the upper 0.75 quantile of the frailty posterior.
-3. **Meta-initialisation.** An initial value table averaged over 24 latents drawn from the prior, computed offline from no user's data.
+3. **Prior initialisation.** A model-based initial value table, the average of the exact solutions for 24 latents drawn from the prior, computed offline from no user's data.
 4. **Safety backstop.** A caregiver alert is forced whenever severity reaches band 2, the band at which the fixed-threshold rule escalates.
 
 ## Reproducing the article
@@ -29,24 +29,25 @@ python reproduce.py --quick    # 3 seeds, 20 users, 3 recogniser seeds: a smoke 
 |---|---|---|
 | `get_har.py` | UCI HAR corpus, downloaded and cached in `data/` | Section 4.1 |
 | `get_external.py` | HAR70+, HARTH and KU-HAR, downloaded and unpacked in `external/` | Section 4.1 |
-| `run_main.py` | `har_results.json`: main comparison, stage ablation, backup-rule ablation, safety backstop | Tables 4, 5; Figures S1, S2 |
-| `run_extended.py` | `har_extended.json`: named and held-out latent settings | Table 6; Table S7; Figures S6, S7 |
-| `onboarding_check.py` | `har_onboarding.json`: effect of the meta-initialisation by window | Table 5, panel C |
-| `triage_curves.py` | `har_curves.json`: learning curves | Figure 3 |
-| `frontier.py` | `har_frontier.json`: operating curve over the planning discount | Figure 5; Figure S3 |
+| `run_main.py` | `har_results.json`: main comparison, stage ablation, backup-rule ablation, safety backstop | Tables 5, 6; Table S5; Figures S1, S2 |
+| `run_extended.py` | `har_extended.json`: named and held-out latent settings | Table 8; Table S10; Figures S7, S8 |
+| `onboarding_check.py` | `har_onboarding.json`: effect of the prior initialisation by window | Table S6 |
+| `triage_curves.py` | `har_curves.json`: learning curves | Figure S3 |
+| `frontier.py` | `har_frontier.json`: operating curve over the planning discount | Figure 5; Figure S4 |
 | `thresholds30.py` | `har_thresholds.json`: deteriorations under fixed escalation thresholds | Figure 2 |
-| `run_sweep30.py` (uses `sensitivity.py`) | `sens30_row0.json` to `sens30_row5.json`: 30-cell sensitivity sweep | Table 6; Table S5 |
-| `misspec.py` | `har_misspec.json`: misspecified simulator and noisy deterioration report | Table 6; Table S6; Figures 6, S4, S5 |
-| `continuous_population.py` | `har_continuous.json`: 1,800 people with continuous latents, with paired tests | Table 6 |
-| `run_main_pqmdp.py` | `har_results_pqmdp.json`: particle QMDP over the posterior, every other method reproduced | Table 5, panel B |
-| `continuous_population_pqmdp.py` | `har_continuous_pqmdp.json`: particle QMDP on the continuous population | Section 5.4 |
-| `e1_older_adults.py` | `e1_recognition.json`, `e1_predictions.npz`: recognition on HAR70+ | Table 7; Table S3 |
-| `e1h_harth_control.py` | `e1h_harth_control.json`, `e1h_predictions.npz`: age versus device and setting | Table 7 |
-| `e4_more_subjects.py` | `e4_more_subjects.json`, `e4_predictions.npz`: recognition on 110 people | Table 7 |
-| `e1d_decision_layer.py <condition> <mix>` | `e1d_*.json`: decision layer under each recogniser | Table 7; Table S8 |
-| `e3_latency_load.py` | `e3_latency_load.json`: decision latency for 1 to 10,000 users | Table 8 |
+| `run_sweep30.py` (uses `sensitivity.py`) | `sens30_row0.json` to `sens30_row5.json`: 30-cell sensitivity sweep | Table 8; Table S8 |
+| `misspec.py` | `har_misspec.json`: misspecified simulator and noisy deterioration report | Table 8; Table S9; Figures 6, S5, S6 |
+| `continuous_population.py` | `har_continuous.json`: 1,800 people with continuous latents, with paired tests | Table 8 |
+| `run_main_pqmdp.py` | `har_results_pqmdp.json`: particle QMDP over the posterior, every other method reproduced | Table S5 |
+| `continuous_population_pqmdp.py` | `har_continuous_pqmdp.json`: particle QMDP on the continuous population | Section 5.5 |
+| `e1_older_adults.py` | `e1_recognition.json`, `e1_predictions.npz`: recognition on HAR70+ | Table 4; Figure 3; Table S3 |
+| `e1h_harth_control.py` | `e1h_harth_control.json`, `e1h_predictions.npz`: age versus device and setting | Table 4 |
+| `e4_more_subjects.py` | `e4_more_subjects.json`, `e4_predictions.npz`: recognition on 110 people | Table 4 |
+| `e1d_decision_layer.py <condition> <mix>` | `e1d_*.json`: decision layer under each recogniser | Table 7; Table S7 |
+| `e3_latency_load.py` | `e3_latency_load.json`: decision latency for 1 to 10,000 users | Table 9; Table S11 |
 | `compile_results.py` | `RESULTS_SUMMARY.md`: every number, read from the result files | All results |
-| `make_figures.py` | `figures/*.png` | Figures 1 to 6; Figures S1 to S7 |
+| `make_figures.py` | `figures/*.png` | Figures 1, 2, 4 to 6; Figures S1 to S8 |
+| `make_confusion.py` | `figures/fig03_confusion.png`: confusion matrices on HAR70+, from `e1_recognition.json` | Figure 3 |
 ## Data
 
 | Corpus | People | Sensor | Source and licence |

@@ -15,11 +15,11 @@ abstract: >-
   here is evidence about clinical performance.
 keywords:
   - assistive technology
-  - cooperative inverse reinforcement learning
-  - reinforcement learning
-  - meta-learning
+  - human activity recognition
+  - wearable inertial sensors
+  - caregiver alert timing
   - hidden-parameter Markov decision process
-  - escalation timing
+  - particle filtering
   - simulation study
 authors:
   - given-names: Ninni
@@ -61,10 +61,8 @@ preferred-citation:
   type: article
   status: submitted
   title: >-
-    TriMedAI, a framework for personalising the timing of caregiver
-    escalation in assistive
-    care from wearable activity signals. A simulation study
-  journal: "Expert Systems with Applications"
+    Personalised caregiver alert timing from wearable inertial signals
+    using belief-based planning
   year: 2026
   authors:
     - given-names: Ninni

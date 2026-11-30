@@ -1,4 +1,4 @@
-"""Particle QMDP on the continuous population (section 5.4). "Particle QMDP" uses the same people, context streams
+"""Particle QMDP on the continuous population (section 5.5). "Particle QMDP" uses the same people, context streams
 and belief seed as TriMedAI but its own random streams for the stated preference and the care process, so every
 other method reproduces har_continuous.json exactly. Results go to results/har_continuous_pqmdp.json.
 
@@ -7,7 +7,7 @@ Personalisation on a continuum, rather than among four named profiles.
 The framework describes a continuous latent, but the population of the main
 experiment is generated from four named profiles, so that experiment alone could
 show interpolation among a small synthetic set rather than personalisation over a
-continuum (section 5.4, Table 6).
+continuum (section 5.5, Table 8).
 
 This script removes the named profiles from the generative process altogether.
 Each simulated person is drawn independently from the prior the agent carries:

@@ -1,4 +1,4 @@
-"""Does the meta-learned initialisation earn its place during onboarding?
+"""Does the model-based prior initialisation earn its place during onboarding?
 
 The ablation in the main experiment measures interactions 100 to 200, which is
 settled behaviour. The stage was never claimed to help there; it was claimed to

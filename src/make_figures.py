@@ -6,17 +6,17 @@
 File (function)                          Article
 r01_architecture.png (architecture)      Figure 1   the framework and the order of events within one interaction
 r02_timing.png (timing)                  Figure 2   order of events; deteriorations under fixed escalation thresholds
-r09_curves.png (curves)                  Figure 3   learning curves with the dispersion across seeds
+r09_curves.png (curves)                  Figure S3  learning curves with the dispersion across seeds
 r10_thresholds.png (thresholds)          Figure 4   severity at which a caregiver is alerted, by context
 r03_frontier.png (frontier)              Figure 5   deteriorations against call-outs, with the safety backstop
 fig06_robustness.png (robustness_main)   Figure 6   misspecified functional forms and deterioration-report noise
-r04_value.png (value_burden)             Figure S3  normalised score against call-outs
+r04_value.png (value_burden)             Figure S4  normalised score against call-outs
 r05_ablation.png (ablation)              Figure S1  ablation variants and backup rules
 r06_regret_onboarding.png                Figure S2  regret, and deteriorations by onboarding window
-r07_dispersion.png (dispersion)          Figure S6  normalised score on each latent setting
-r08_robustness.png (robustness)          Figure S7  named against held-out settings
-r11_misspec.png (misspec)                Figure S4  score and regret under each functional form
-r12_noise.png (noise)                    Figure S5  score and frailty error under signal noise
+r07_dispersion.png (dispersion)          Figure S7  normalised score on each latent setting
+r08_robustness.png (robustness)          Figure S8  named against held-out settings
+r11_misspec.png (misspec)                Figure S5  score and regret under each functional form
+r12_noise.png (noise)                    Figure S6  score and frailty error under signal noise
 
 Every score is the floor-anchored score of equation (22); every reference quantity comes from the average-reward
 optimal policy of triage_env.solve_average.
@@ -238,7 +238,7 @@ def timing():
     names = ["%s\n(frailty %.2f)" % (SET[p], PROFILES[p]["frailty"]) for p in CORE_NAMES]
     xp = np.arange(len(names))
     # computed once and written out, so that the figure and the sentence in
-    # section 3.4.1 that quotes these rates read from the same source
+    # section 3.5 that quotes these rates read from the same source
     store = L("har_thresholds.json")                   # 30 seeds, written by thresholds30.py
     assert store["seeds"] == 30, store["seeds"]
     for k, (lab, col) in enumerate((("escalate at 3", RED), ("escalate at 2", GOLD),
@@ -329,7 +329,7 @@ def frontier():
     print("wrote r03_frontier.png")
 
 
-# ------------------------------- Figure S3, score against call-outs -------
+# ------------------------------- Figure S4, score against call-outs -------
 def value_burden():
     fig, ax = plt.subplots(figsize=(6.0, 3.8))
     gammas = F["gammas"]
@@ -380,7 +380,7 @@ def regret_onboarding():
     rows = O["rows"]
     xw = np.arange(len(rows))
     a2.bar(xw - 0.2, [r["crisis_with"] for r in rows], 0.4, color=NAVY,
-           label="with meta-learned initialisation")
+           label="with prior initialisation")
     a2.bar(xw + 0.2, [r["crisis_without"] for r in rows], 0.4, color=RED,
            label="without")
     for i, r in enumerate(rows):
@@ -400,7 +400,7 @@ def regret_onboarding():
     print("wrote r06_regret_onboarding.png")
 
 
-# ------------------------------- Figure S6, score on each latent setting ----
+# ------------------------------- Figure S7, score on each latent setting ----
 def dispersion():
     core, held = E["core_profiles"], E["held_out_profiles"]
 
@@ -433,7 +433,7 @@ def dispersion():
     print("wrote r07_dispersion.png")
 
 
-# -------------------------- Figure S7, named against held-out settings ------
+# -------------------------- Figure S8, named against held-out settings ------
 def robustness():
     def nz(tag, m):
         fl = E[tag]["Random"]["all"]["reward"]

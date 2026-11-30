@@ -3,7 +3,7 @@
 The framework describes a continuous latent, but the population of the main
 experiment is generated from four named profiles, so that experiment alone could
 show interpolation among a small synthetic set rather than personalisation over a
-continuum (section 5.4, Table 6).
+continuum (section 5.5, Table 8).
 
 This script removes the named profiles from the generative process altogether.
 Each simulated person is drawn independently from the prior the agent carries:

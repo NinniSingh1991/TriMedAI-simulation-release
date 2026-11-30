@@ -1,4 +1,4 @@
-"""Particle QMDP (Table 5, panel B): run_main.py plus "Particle QMDP", simulated LAST in every seed, so every other
+"""Particle QMDP (Table S5): run_main.py plus "Particle QMDP", simulated LAST in every seed, so every other
 method reproduces har_results.json exactly. Results go to results/har_results_pqmdp.json.
 
 run_main.py docstring:
@@ -53,7 +53,7 @@ BACKBONE = {"RNN": "RNN", "LSTM": "LSTM", "CNN": "CNN", "GAI": "MLP",
 VARIANTS = ["Reward inference only", "Policy learning only", "Meta-adaptation only",
             "Without meta-learning", "Without policy learning",
             "Without reward inference", "TriMedAI (full)"]
-# Backup-rule ablation: identical belief, identical meta-initialisation and
+# Backup-rule ablation: identical belief, identical prior initialisation and
 # identical visited states; only what one interaction may revise differs.
 BACKUPS = ["Model solve (full value iteration)", "Belief-averaged full-row backup",
            "Belief-averaged single-action backup", "Single-action Q-learning"]
@@ -447,7 +447,7 @@ def main():
         print("  %-26s %7.4f (%5.1f%%)  crisis %5.2f  adapt %5.1f"
               % (v, r, 100 * r / orc, np.mean(d["crisis_per_100"]),
                  np.mean(d["steps_to_adapt"])))
-    print("\nbackup rule (belief, meta-initialisation, visited states held fixed):")
+    print("\nbackup rule (belief, prior initialisation, visited states held fixed):")
     for v in BACKUPS:
         d = res["backups"][v]
         print("  %-38s norm %6.1f  regret %6.3f  crisis %5.2f  adapt %6.1f"

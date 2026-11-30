@@ -13,7 +13,7 @@ policy for each type could outperform it.
 The policy is now obtained by solving the inferred model rather than by nudging a
 table towards it. Whenever the belief moves the agent rebuilds the reward and
 transition functions implied by its posterior and solves them by value iteration,
-warm-started from the previous solution and, at the outset, from the meta-learned
+warm-started from the previous solution and, at the outset, from the model-based prior
 initialisation. Solving a model of this size costs under a millisecond, so there
 is no reason to approximate.
 
@@ -189,7 +189,7 @@ class QPolicy:
         self.Q[state] += self.alpha * (target - self.Q[state])
 
 
-# ================================================================ meta-learning
+# ================================================================ prior initialisation
 def meta_initialisation(steps=None, seed=0, n_draws=24):
     """A starting policy averaged over the latent space, not over four names.
 
@@ -262,18 +262,18 @@ def mcdm_policy(weights=(0.45, 0.35, 0.20)):
 
 
 # ====================================================== policy-update variants
-# Backup-rule ablation (Table 5, panel B): the article claims that backing up every action at a visited
+# Backup-rule ablation (Table S5): the article claims that backing up every action at a visited
 # state from the belief-implied model is worth several points of attained value
 # and a large reduction in the interactions a new user must spend. That claim
 # needs an ablation that changes the backup rule and nothing else. The three
-# classes below share the belief, the meta-initialisation and the visited states
+# classes below share the belief, the prior initialisation and the visited states
 # and differ only in what one interaction is allowed to revise.
 
 class RowBackupPolicy:
-    """The belief-averaged full-row backup of Table 5, panel B: at the visited state, average the
+    """The belief-averaged full-row backup of Table S5: at the visited state, average the
     reward and the transition kernel under the belief and back up every action.
 
-    This is the full-row backup of Table 5, panel B. It touches one state per interaction,
+    This is the full-row backup of Table S5. It touches one state per interaction,
     unlike the full model solve used by the framework, so it isolates the
     belief-averaged full-row backup from the value iteration that surrounds it.
     """
