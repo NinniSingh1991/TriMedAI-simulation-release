@@ -3,7 +3,7 @@
     python reproduce.py            # everything at the published budget (30 seeds); about 20 hours on a 14-thread laptop CPU
     python reproduce.py --quick    # 3 seeds, 20 users, 3 recogniser seeds: a smoke test of the whole pipeline
 
-The UCI HAR corpus and the three external corpora (HAR70+, HARTH, KU-HAR) are downloaded on first run.
+The UCI HAR corpus and the four external corpora (HAR70+, HARTH, KU-HAR, InclusiveHAR) are downloaded on first run.
 Results are written to results/, figures to figures/, and RESULTS_SUMMARY.md collects every number.
 """
 import os, subprocess, sys, time
@@ -18,10 +18,11 @@ if QUICK:
 DECISION = [("uci9_main", "uniform"), ("uci9_acc", "uniform"), ("pooled110", "uniform"),
             ("perfect", "uniform"), ("perfect", "observed"),
             ("har70_uci", "uniform"), ("har70_uci", "observed"), ("har70_harth", "uniform"), ("har70_harth", "observed"),
-            ("har70_older", "uniform"), ("har70_older", "observed"), ("har70_pooled", "uniform"), ("har70_pooled", "observed")]
+            ("har70_older", "uniform"), ("har70_older", "observed"), ("har70_pooled", "uniform"), ("har70_pooled", "observed"),
+            ("incl_uci", "observed"), ("incl_nondis", "observed"), ("incl_cv", "observed"), ("incl_perfect", "observed")]
 
 STEPS = [("download the UCI HAR corpus", ["get_har.py"]),
-         ("download HAR70+, HARTH and KU-HAR", ["get_external.py"]),
+         ("download HAR70+, HARTH, KU-HAR and InclusiveHAR", ["get_external.py"]),
          ("main comparison, ablation, backup rule and safety backstop (Tables 5, 6; Table S5)", ["run_main.py"]),
          ("held-out latent settings and per-setting results (Table 8, Table S10)", ["run_extended.py"]),
          ("prior initialisation by onboarding window (Table S6)", ["onboarding_check.py"]),
@@ -35,7 +36,8 @@ STEPS = [("download the UCI HAR corpus", ["get_har.py"]),
          ("particle QMDP on the continuous population (section 5.5)", ["continuous_population_pqmdp.py"]),
          ("recognition on older adults, HAR70+ (Table 4)", ["e1_older_adults.py"]),
          ("age-versus-device control, HARTH (Table 4)", ["e1h_harth_control.py"]),
-         ("recognition on 110 people, UCI HAR + KU-HAR (Table 4)", ["e4_more_subjects.py"])] + \
+         ("recognition on 110 people, UCI HAR + KU-HAR (Table 4)", ["e4_more_subjects.py"]),
+         ("recognition on people with and without disabilities, InclusiveHAR", ["e5_inclusivehar.py"])] + \
         [("decision layer: %s, %s context mix (Table 7, Table S7)" % c, ["e1d_decision_layer.py", c[0], c[1]]) for c in DECISION] + \
         [("decision latency under multi-user load (Table 9, Table S11)", ["e3_latency_load.py"]),
          ("summary of every number (RESULTS_SUMMARY.md)", ["compile_results.py"]),

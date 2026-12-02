@@ -28,7 +28,7 @@ python reproduce.py --quick    # 3 seeds, 20 users, 3 recogniser seeds: a smoke 
 | Script | Produces | Article |
 |---|---|---|
 | `get_har.py` | UCI HAR corpus, downloaded and cached in `data/` | Section 4.1 |
-| `get_external.py` | HAR70+, HARTH and KU-HAR, downloaded and unpacked in `external/` | Section 4.1 |
+| `get_external.py` | HAR70+, HARTH, KU-HAR and InclusiveHAR, downloaded in `external/` | Section 4.1 |
 | `run_main.py` | `har_results.json`: main comparison, stage ablation, backup-rule ablation, safety backstop | Tables 5, 6; Table S5; Figures S1, S2 |
 | `run_extended.py` | `har_extended.json`: named and held-out latent settings | Table 8; Table S10; Figures S7, S8 |
 | `onboarding_check.py` | `har_onboarding.json`: effect of the prior initialisation by window | Table S6 |
@@ -43,7 +43,8 @@ python reproduce.py --quick    # 3 seeds, 20 users, 3 recogniser seeds: a smoke 
 | `e1_older_adults.py` | `e1_recognition.json`, `e1_predictions.npz`: recognition on HAR70+ | Table 4; Figure 3; Table S3 |
 | `e1h_harth_control.py` | `e1h_harth_control.json`, `e1h_predictions.npz`: age versus device and setting | Table 4 |
 | `e4_more_subjects.py` | `e4_more_subjects.json`, `e4_predictions.npz`: recognition on 110 people | Table 4 |
-| `e1d_decision_layer.py <condition> <mix>` | `e1d_*.json`: decision layer under each recogniser | Table 7; Table S7 |
+| `e5_inclusivehar.py` | `e5_inclusivehar.json`, `e5_predictions.npz`: recognition on 10 people with and 10 without disabilities (same device) | Disability and Rehabilitation: Assistive Technology version |
+| `e1d_decision_layer.py <condition> <mix>` | `e1d_*.json`: decision layer under each recogniser; `incl_*` conditions use the InclusiveHAR participants with disabilities | Table 7; Table S7 |
 | `e3_latency_load.py` | `e3_latency_load.json`: decision latency for 1 to 10,000 users | Table 9; Table S11 |
 | `compile_results.py` | `RESULTS_SUMMARY.md`: every number, read from the result files | All results |
 | `make_figures.py` | `figures/*.png` | Figures 1, 2, 4 to 6; Figures S1 to S8 |
@@ -56,6 +57,7 @@ python reproduce.py --quick    # 3 seeds, 20 users, 3 recogniser seeds: a smoke 
 | HAR70+ | 18 adults aged 70 to 95 | lower-back accelerometer | Ustad et al. (2023), https://doi.org/10.3390/s23052368; UCI dataset 780, CC BY 4.0 |
 | HARTH | 22 adults aged 25 to 68 | the same sensor and protocol as HAR70+ | Logacjov et al. (2021), https://doi.org/10.3390/s21237853; UCI dataset 779, CC BY 4.0 |
 | KU-HAR | 80 of 90 adults with the six activities | smartphone in a waist bag | Sikder & Nahid (2021), https://doi.org/10.1016/j.patrec.2021.02.024; Mendeley Data 10.17632/45f952y38r.5, CC BY 4.0 |
+| InclusiveHAR | 20 adults, 10 with disabilities (cerebral palsy, multiple sclerosis, ataxia, polio, hip dislocation, muscle spasms; two wheelchair users) | smartphone in a waist pouch, 50 Hz | Kamel Tabbakh Farizani et al. (2026); Mendeley Data 10.17632/r78dn3f6nc.4, CC BY 4.0 |
 
 ## Repository layout
 

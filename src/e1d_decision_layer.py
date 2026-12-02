@@ -46,6 +46,11 @@ else:
         e4 = np.load(os.path.join(OUT, "e4_predictions.npz")); y, p = e4["y"], e4["pred"]
     elif cond == "perfect":
         y = e1["yh"]; p = np.tile(y, (len(S.SEEDS), 1))
+    elif cond.startswith("incl_"):
+        # InclusiveHAR (e5_inclusivehar.py): windows of the 10 participants with disabilities only
+        e5 = np.load(os.path.join(OUT, "e5_predictions.npz")); d = e5["disabled"] == 1; y = e5["y"][d]
+        part = {"incl_uci": "A", "incl_cv": "B", "incl_nondis": "C"}.get(cond)
+        p = np.tile(y, (len(S.SEEDS), 1)) if cond == "incl_perfect" else e5[part][:, d]
     else:
         raise SystemExit("unknown condition " + cond)
     p = np.asarray(p)

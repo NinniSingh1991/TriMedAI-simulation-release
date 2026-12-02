@@ -7,10 +7,13 @@
     KU-HAR  trimmed recordings of 90 adults, smartphone in a waist bag (Sikder & Nahid, 2021; Mendeley Data
             10.17632/45f952y38r.5, file "2.Trimmed_interpolated_data.zip", CC BY 4.0)
             -> external/kuhar/<activity>/*.csv
+    InclusiveHAR  20 adults, 10 of them with disabilities (two wheelchair users), smartphone in a waist pouch
+            (Kamel Tabbakh Farizani et al., 2026; Mendeley Data 10.17632/r78dn3f6nc.4, CC BY 4.0)
+            -> external/inclusivehar/InclusiveHAR_dataset_v2.csv (checked against the published SHA-256)
 
-A corpus already present is skipped. About 520 MB are downloaded in total.
+A corpus already present is skipped. About 670 MB are downloaded in total.
 """
-import os, urllib.request, zipfile
+import hashlib, os, urllib.request, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXT = os.path.join(ROOT, "external")
@@ -23,6 +26,37 @@ SOURCES = [
               "49c6120b-59fd-466c-97da-35d53a4be595/file_downloaded", "kuhar_trimmed.zip",
      os.path.join("kuhar", "0.Stand")),
 ]
+
+
+INCLUSIVE = ("https://data.mendeley.com/public-files/datasets/r78dn3f6nc/files/"
+             "6be7ec3b-a21a-4288-8e09-18f1f238ddf2/file_downloaded",
+             os.path.join("inclusivehar", "InclusiveHAR_dataset_v2.csv"),
+             "0209542286e9031dc64a65abb47e1d84676088b1a77e52f738635887cb9bce34")
+
+
+def _download(url, path):
+    req = urllib.request.Request(url, headers={"User-Agent": "trimedai-reproduce"})
+    with urllib.request.urlopen(req, timeout=600) as r, open(path + ".part", "wb") as f:
+        while True:
+            block = r.read(1 << 20)
+            if not block:
+                break
+            f.write(block)
+    os.replace(path + ".part", path)
+
+
+def get_inclusivehar():
+    url, rel, sha = INCLUSIVE
+    path = os.path.join(EXT, rel)
+    if os.path.exists(path):
+        print("inclusivehar: present, skipped", flush=True)
+        return
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    print("inclusivehar: downloading %s" % url, flush=True)
+    _download(url, path)
+    h = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    assert h == sha, "InclusiveHAR checksum mismatch"
+    print("inclusivehar: saved to external/%s" % rel.replace(os.sep, "/"), flush=True)
 
 
 def main():
@@ -46,6 +80,7 @@ def main():
             z.extractall(os.path.join(EXT, name))
         assert os.path.isdir(os.path.join(EXT, probe)), "unexpected layout in %s" % zname
         print("%s: unpacked to external/%s" % (name, name), flush=True)
+    get_inclusivehar()
 
 
 if __name__ == "__main__":
